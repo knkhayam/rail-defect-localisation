@@ -1,0 +1,46 @@
+{
+  "run_id": "peartree-derby-demo-001",
+  "rules": {
+    "time_match_s": 0.5,
+    "chainage_disagree_m": 3.0,
+    "missing_image_time": "Use the GPS fix whose snapped chainage is nearest to the image hint."
+  },
+  "rows": [
+    {
+      "image_id": "frame-1838",
+      "image_t_s": 460.05,
+      "chainage_m": 1838.5,
+      "signal_value": 0.42,
+      "signal_channel": "US-A",
+      "aligned": true,
+      "notes": ""
+    },
+    {
+      "image_id": "frame-1840",
+      "image_t_s": 460.4,
+      "chainage_m": 1840.2,
+      "signal_value": 0.91,
+      "signal_channel": "US-A",
+      "aligned": false,
+      "notes": "Use the GPS fix whose snapped chainage is nearest to the image hint."
+    },
+    {
+      "image_id": "frame-1843",
+      "image_t_s": 460.75,
+      "chainage_m": 1843.1,
+      "signal_value": 0.38,
+      "signal_channel": "US-A",
+      "aligned": true,
+      "notes": ""
+    },
+    {
+      "image_id": "demo-gps-snap",
+      "image_t_s": null,
+      "chainage_m": 1840.1,
+      "signal_value": null,
+      "signal_channel": null,
+      "aligned": true,
+      "notes": "From step 1 snap of the blue GPS point against planted defect 1."
+    }
+  ]
+}

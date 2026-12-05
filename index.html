@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rail defect localisation</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: "Segoe UI", sans-serif;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 56px;
+      padding: 0 18px;
+      flex: none;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    header strong { font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .view {
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 14px;
+      color: #1f2937;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .view.active { background: #1f2937; color: #fff; border-color: #1f2937; }
+    #workspace { flex: 1; min-height: 0; display: flex; }
+    .screen { display: none; flex: 1; min-height: 0; }
+    body.view-map #map-view { display: flex; }
+    body.view-table #table-view { display: block; overflow: auto; padding: 24px; }
+    body.view-fusion #fusion-view { display: block; overflow: auto; padding: 24px; }
+    #map-view { min-width: 0; }
+    #panel {
+      width: 340px;
+      flex: none;
+      overflow: auto;
+      padding: 24px 20px;
+      background: #fff;
+      border-right: 1px solid #e5e7eb;
+    }
+    #map { flex: 1; min-width: 0; height: 100%; }
+    h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7280; }
+    p { margin: 0 0 22px; font-size: 14px; line-height: 1.5; }
+    .defect {
+      display: block;
+      width: 100%;
+      margin: 0 0 8px;
+      padding: 12px;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .defect strong { display: block; margin-bottom: 4px; }
+    .defect span { display: block; font-size: 13px; line-height: 1.4; color: #4b5563; }
+    .defect.selected { border-color: #dc2626; background: #fef2f2; }
+    .defect.pending, tr.pending {
+      cursor: default;
+      pointer-events: none;
+      background: #f9fafb;
+      color: #9ca3af;
+    }
+    .pending-name { display: block; color: #4b5563; font-weight: 600; }
+    .pending-note { display: block; margin-top: 4px; font-size: 12px; color: #9ca3af; font-weight: 400; }
+    .bar {
+      display: block;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 37%, #e5e7eb 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.4s ease infinite;
+    }
+    .bar.short { width: 68%; }
+    td .bar { margin-top: 0; width: 72%; }
+    @keyframes shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: 0 0; }
+    }
+    .key { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th { font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; color: #6b7280; background: #f9fafb; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: #16a34a; font-weight: 600; }
+    .warn { color: #ea580c; font-weight: 600; }
+    .rules { font-size: 13px; color: #4b5563; max-width: 720px; }
+  </style>
+</head>
+<body class="view-map">
+  <header>
+    <strong>Rail defect localisation</strong>
+    <nav>
+      <button type="button" id="show-map" class="view active">Map</button>
+      <button type="button" id="show-table" class="view">Defect table</button>
+      <button type="button" id="show-fusion" class="view">Fusion</button>
+    </nav>
+  </header>
+  <div id="workspace">
+    <div id="map-view" class="screen">
+      <aside id="panel">
+        <p id="description">Loading…</p>
+        <h2>Defects</h2>
+        <div id="defects"></div>
+      </aside>
+      <div id="map"></div>
+    </div>
+    <div id="table-view" class="screen">
+      <p id="table-description"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Defect</th>
+            <th>From Peartree</th>
+            <th>To</th>
+            <th>Off the rail</th>
+            <th>Snapped chainage</th>
+            <th>Inside defect</th>
+            <th>Known point</th>
+            <th>Chainage error</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+    <div id="fusion-view" class="screen">
+      <p id="fusion-description"></p>
+      <p id="fusion-rules" class="rules"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Time (s)</th>
+            <th>Chainage (m)</th>
+            <th>Signal</th>
+            <th>Aligned</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="fusion-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("map").setView([52.903, -1.468], 13);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const buttons = {
+      map: document.getElementById("show-map"),
+      table: document.getElementById("show-table"),
+      fusion: document.getElementById("show-fusion")
+    };
+
+    function showView(name) {
+      document.body.className = `view-${name}`;
+      Object.entries(buttons).forEach(([key, button]) => button.classList.toggle("active", key === name));
+      if (name === "map") map.invalidateSize();
+    }
+
+    buttons.map.addEventListener("click", () => showView("map"));
+    buttons.table.addEventListener("click", () => showView("table"));
+    buttons.fusion.addEventListener("click", () => showView("fusion"));
+
+    const styles = {
+      "Peartree to Derby, one rail": { color: "#6b7280", weight: 4 },
+      "planted defect": { color: "#dc2626", weight: 8 },
+      "snap correction": { color: "#ea580c", weight: 2, dashArray: "4 6" },
+      "true point on the rail": { color: "#16a34a", radius: 7 },
+      "gps point": { color: "#2563eb", radius: 7 },
+      "snapped point": { color: "#ea580c", radius: 7 }
+    };
+
+    function metres(value) {
+      return Number(value).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function loadingRow(cols, name) {
+      const row = document.createElement("tr");
+      row.className = "pending";
+      const cells = [`<td><span class="pending-name">${name}</span><span class="pending-note">Loading</span></td>`];
+      for (let i = 1; i < cols; i += 1) cells.push(`<td><i class="bar${i % 2 ? "" : " short"}"></i></td>`);
+      row.innerHTML = cells.join("");
+      return row;
+    }
+
+    Promise.all([
+      fetch("data/snap-result.geojson").then((r) => r.json()),
+      fetch("data/fuse-result.json").then((r) => r.json())
+    ])
+      .then(([snap, fuse]) => {
+        const drawn = [];
+        L.geoJSON(snap, {
+          style: (feature) => styles[feature.properties.name],
+          pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+            ...styles[feature.properties.name],
+            fillOpacity: 1,
+            weight: 2,
+            color: "#fff"
+          }),
+          onEachFeature: (feature, featureLayer) => drawn.push({ feature, featureLayer })
+        }).addTo(map);
+
+        const route = drawn.find((item) => item.feature.properties.name === "Peartree to Derby, one rail");
+        const defects = drawn.filter((item) => item.feature.properties.name === "planted defect");
+        const report = snap.report;
+
+        document.getElementById("description").textContent =
+          "Stage 1: GPS is snapped to the Peartree–Derby centreline. Select a loaded defect to focus the map. Stages 2–6 extend this same corridor.";
+        document.getElementById("table-description").textContent =
+          "Stage 1 defect records. Further rows load in these columns.";
+        document.getElementById("fusion-description").textContent =
+          "Stage 2: each track image is joined to the nearest GPS fix and sensor sample on one clock, then written as chainage from Peartree.";
+        document.getElementById("fusion-rules").textContent =
+          `Rules: time match within ${fuse.rules.time_match_s} s; chainage hint may differ by up to ${fuse.rules.chainage_disagree_m} m; ${fuse.rules.missing_image_time}`;
+
+        const list = document.getElementById("defects");
+        const tableBody = document.getElementById("table-body");
+        const fusionBody = document.getElementById("fusion-body");
+
+        defects.forEach((defect, index) => {
+          const from = defect.feature.properties.chainage_from_m;
+          const to = defect.feature.properties.chainage_to_m;
+          const inside = report.chainage_m >= from && report.chainage_m <= to;
+          const related = drawn.filter((item) => {
+            if (item === defect || item === route) return false;
+            const chainage = item.feature.properties.chainage_m ?? report.chainage_m;
+            return chainage >= from && chainage <= to;
+          });
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "defect";
+          button.innerHTML = `
+            <strong>Defect ${index + 1}</strong>
+            <span>${metres(from)} m to ${metres(to)} m from Peartree.</span>
+            <span><i class="key" style="background:#2563eb"></i>GPS ${metres(report.off_rail_m)} m off rail → ${metres(report.chainage_m)} m snapped.</span>
+            <span><i class="key" style="background:#dc2626"></i>${inside ? "Inside" : "Outside"} this defect.</span>
+          `;
+          button.addEventListener("click", () => {
+            showView("map");
+            list.querySelectorAll(".defect").forEach((item) => item.classList.remove("selected"));
+            button.classList.add("selected");
+            map.invalidateSize();
+            map.flyToBounds(
+              L.featureGroup([defect.featureLayer, ...related.map((item) => item.featureLayer)]).getBounds(),
+              { padding: [48, 48], maxZoom: 17, duration: 0.7 }
+            );
+          });
+          list.appendChild(button);
+
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>Defect ${index + 1}</td>
+            <td>${metres(from)} m</td>
+            <td>${metres(to)} m</td>
+            <td>${metres(report.off_rail_m)} m</td>
+            <td>${metres(report.chainage_m)} m</td>
+            <td>${inside ? "Yes" : "No"}</td>
+            <td>${metres(report.true_chainage_m)} m</td>
+            <td>${metres(report.chainage_error_m)} m</td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+        for (let extra = 1; extra <= 2; extra += 1) {
+          const name = `Defect ${defects.length + extra}`;
+          const pending = document.createElement("div");
+          pending.className = "defect pending";
+          pending.innerHTML = `<strong>${name}</strong><span>Loading</span><i class="bar"></i><i class="bar short"></i>`;
+          list.appendChild(pending);
+          tableBody.appendChild(loadingRow(8, name));
+        }
+
+        fuse.rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          const time = row.image_t_s == null ? "—" : metres(row.image_t_s);
+          const signal = row.signal_value == null ? "—" : `${row.signal_value} (${row.signal_channel})`;
+          tr.innerHTML = `
+            <td>${row.image_id}</td>
+            <td>${time}</td>
+            <td>${metres(row.chainage_m)}</td>
+            <td>${signal}</td>
+            <td class="${row.aligned ? "ok" : "warn"}">${row.aligned ? "Yes" : "Check"}</td>
+            <td>${row.notes || "—"}</td>
+          `;
+          fusionBody.appendChild(tr);
+        });
+        for (let extra = 1; extra <= 2; extra += 1) {
+          fusionBody.appendChild(loadingRow(6, `run-${extra + 1}`));
+        }
+
+        map.invalidateSize();
+        map.fitBounds(route.featureLayer.getBounds(), { padding: [28, 28] });
+      })
+      .catch(() => {
+        document.getElementById("description").textContent =
+          "Run python scripts/snap.py and python scripts/fuse.py, then serve this folder.";
+      });
+  </script>
+</body>
+</html>

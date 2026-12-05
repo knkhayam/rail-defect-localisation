@@ -1,0 +1,55 @@
+{
+  "run_id": "peartree-derby-demo-001",
+  "note": "Synthetic inspection pass through planted defect 1. Times are seconds on one clock.",
+  "speed_m_s": 4.0,
+  "gps_fixes": [
+    {
+      "t": 459.6,
+      "lon": -1.46572,
+      "lat": 52.90471,
+      "chainage_snapped_m": 1834.8
+    },
+    {
+      "t": 460.0,
+      "lon": -1.46565,
+      "lat": 52.90466,
+      "chainage_snapped_m": 1838.5
+    },
+    {
+      "t": 460.4,
+      "lon": -1.46563,
+      "lat": 52.90464,
+      "chainage_snapped_m": 1840.2
+    },
+    {
+      "t": 460.8,
+      "lon": -1.46558,
+      "lat": 52.90461,
+      "chainage_snapped_m": 1843.1
+    }
+  ],
+  "images": [
+    {
+      "id": "frame-1838",
+      "t": 460.05,
+      "chainage_hint_m": 1838.0
+    },
+    {
+      "id": "frame-1840",
+      "t": null,
+      "chainage_hint_m": 1840.0
+    },
+    {
+      "id": "frame-1843",
+      "t": 460.75,
+      "chainage_hint_m": 1843.0
+    }
+  ],
+  "signals": [
+    { "t": 460.02, "channel": "US-A", "amplitude": 0.42 },
+    { "t": 460.18, "channel": "US-A", "amplitude": 0.71 },
+    { "t": 460.38, "channel": "US-A", "amplitude": 0.91 },
+    { "t": 460.52, "channel": "US-A", "amplitude": 0.55 },
+    { "t": 460.74, "channel": "US-A", "amplitude": 0.38 }
+  ]
+}
