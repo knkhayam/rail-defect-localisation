@@ -2,6 +2,8 @@
 
 A small research demo on a real **Peartree–Derby** rail corridor in OpenStreetMap. It shows how a noisy GPS reading can be snapped to a track centreline, how a defect can be marked along that line as chainage, and how GPS, camera frames, and sensor samples can be lined up on one timeline.
 
+[![Demo tour of map, fusion, signal, and vision tabs](assets/demo.gif)](https://knkhayam.github.io/rail-defect-localisation/)
+
 **Live demo:** [https://knkhayam.github.io/rail-defect-localisation/](https://knkhayam.github.io/rail-defect-localisation/)
 
 ## What you can explore
@@ -42,6 +44,8 @@ Defects in this repo are **planted for demonstration**, not reported railway fau
 | `data/edge-e2-chesterfield.geojson`, `edge-e3-nottingham.geojson`, `edge-e4-burton.geojson` | OSM junction legs from Derby |
 | `scripts/snap.py`, `scripts/fuse.py`, `scripts/graph.py`, `scripts/twin.py`, `scripts/signal.py`, `scripts/vision.py` | Regenerate outputs |
 | `scripts/build_junction_edges.py` | Rebuild E2–E4 from local `overpass-data.json` (optional) |
+| `assets/demo.gif`, `assets/og-image.png` | README animation and social preview image |
+| `scripts/build_media.py` | Regenerate GIF/OG from `assets/frames/*.png` |
 
 To reproduce the numbers locally after cloning:
 
