@@ -1,0 +1,73 @@
+{
+  "note": "Demo rules only \u2014 not operational railway policy.",
+  "rules": {
+    "signal_high": 0.75,
+    "signal_medium": 0.5,
+    "logic": "If chainage is inside the planted defect on E1, escalate with sensor amplitude; downgrade when fusion is not aligned."
+  },
+  "summary": {
+    "defect": 1,
+    "edge_id": "E1",
+    "edge_label": "Peartree to Derby throat",
+    "span_m": [
+      1625.3,
+      2054.8
+    ],
+    "priority": "medium",
+    "action": "Prioritise verification \u2014 high sensor response inside the defect span. Reconcile fusion timing first.",
+    "driving_record": "frame-1840",
+    "peak_signal_record": "frame-1840",
+    "peak_signal_value": 0.91,
+    "gps_inside_defect": true
+  },
+  "observations": [
+    {
+      "record": "frame-1838",
+      "chainage_m": 1838.5,
+      "signal_value": 0.42,
+      "aligned": true,
+      "priority": "low",
+      "action": "Log only \u2014 low sensor response inside the defect span.",
+      "reasons": [
+        "Signal 0.42 on US-A at 1838.5 m.",
+        "Inside planted defect on E1 (Peartree to Derby throat)."
+      ]
+    },
+    {
+      "record": "frame-1840",
+      "chainage_m": 1840.2,
+      "signal_value": 0.91,
+      "aligned": false,
+      "priority": "medium",
+      "action": "Prioritise verification \u2014 high sensor response inside the defect span. Reconcile fusion timing first.",
+      "reasons": [
+        "Fusion clocks or timestamps need a check before acting.",
+        "Signal 0.91 on US-A at 1840.2 m.",
+        "Inside planted defect on E1 (Peartree to Derby throat)."
+      ]
+    },
+    {
+      "record": "frame-1843",
+      "chainage_m": 1843.1,
+      "signal_value": 0.38,
+      "aligned": true,
+      "priority": "low",
+      "action": "Log only \u2014 low sensor response inside the defect span.",
+      "reasons": [
+        "Signal 0.38 on US-A at 1843.1 m.",
+        "Inside planted defect on E1 (Peartree to Derby throat)."
+      ]
+    },
+    {
+      "record": "demo-gps-snap",
+      "chainage_m": 1840.1,
+      "signal_value": null,
+      "aligned": true,
+      "priority": "medium",
+      "action": "Locate on track \u2014 position falls inside the defect span.",
+      "reasons": [
+        "GPS or snap inside planted band."
+      ]
+    }
+  ]
+}

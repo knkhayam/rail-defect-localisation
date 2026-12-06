@@ -1,0 +1,127 @@
+{
+  "network": "derby-corridor-demo",
+  "main_edge_length_m": 3152.9,
+  "edges": [
+    {
+      "id": "E1",
+      "label": "Peartree to Derby throat",
+      "from": "peartree",
+      "to": "derby-throat",
+      "chainage_from_m": 0,
+      "chainage_to_m": 3152.9,
+      "geometry": "centreline",
+      "status": "modelled"
+    },
+    {
+      "id": "E2",
+      "label": "Derby to Chesterfield",
+      "from": "derby-throat",
+      "to": "chesterfield",
+      "geometry_file": "edge-e2-chesterfield.geojson",
+      "status": "modelled"
+    },
+    {
+      "id": "E3",
+      "label": "Derby to Nottingham (via Long Eaton)",
+      "from": "derby-throat",
+      "to": "nottingham",
+      "geometry_file": "edge-e3-nottingham.geojson",
+      "status": "modelled"
+    },
+    {
+      "id": "E4",
+      "label": "Derby to Burton-on-Trent",
+      "from": "derby-throat",
+      "to": "burton",
+      "geometry_file": "edge-e4-burton.geojson",
+      "status": "modelled"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "peartree",
+      "label": "Peartree"
+    },
+    {
+      "id": "derby-throat",
+      "label": "Derby station throat"
+    }
+  ],
+  "junction_edges": [
+    {
+      "file": "edge-e2-chesterfield.geojson",
+      "length_m": 1576.5,
+      "colour": "#7c3aed"
+    },
+    {
+      "file": "edge-e3-nottingham.geojson",
+      "length_m": 3302.2,
+      "colour": "#2563eb"
+    },
+    {
+      "file": "edge-e4-burton.geojson",
+      "length_m": 3626.8,
+      "colour": "#9333ea"
+    }
+  ],
+  "defect_on_edge": {
+    "defect": 1,
+    "edge_id": "E1",
+    "edge_label": "Peartree to Derby throat",
+    "from_m": 1625.3,
+    "to_m": 2054.8
+  },
+  "placements": [
+    {
+      "source": "fusion",
+      "record": "frame-1838",
+      "chainage_m": 1838.5,
+      "edge_id": "E1",
+      "edge_label": "Peartree to Derby throat",
+      "local_chainage_m": 1838.5,
+      "node_from": "peartree",
+      "node_to": "derby-throat"
+    },
+    {
+      "source": "fusion",
+      "record": "frame-1840",
+      "chainage_m": 1840.2,
+      "edge_id": "E1",
+      "edge_label": "Peartree to Derby throat",
+      "local_chainage_m": 1840.2,
+      "node_from": "peartree",
+      "node_to": "derby-throat"
+    },
+    {
+      "source": "fusion",
+      "record": "frame-1843",
+      "chainage_m": 1843.1,
+      "edge_id": "E1",
+      "edge_label": "Peartree to Derby throat",
+      "local_chainage_m": 1843.1,
+      "node_from": "peartree",
+      "node_to": "derby-throat"
+    },
+    {
+      "source": "fusion",
+      "record": "demo-gps-snap",
+      "chainage_m": 1840.1,
+      "edge_id": "E1",
+      "edge_label": "Peartree to Derby throat",
+      "local_chainage_m": 1840.1,
+      "node_from": "peartree",
+      "node_to": "derby-throat"
+    },
+    {
+      "source": "snap",
+      "record": "gps-snap",
+      "chainage_m": 1840.1,
+      "edge_id": "E1",
+      "edge_label": "Peartree to Derby throat",
+      "local_chainage_m": 1840.1,
+      "node_from": "peartree",
+      "node_to": "derby-throat"
+    }
+  ],
+  "rule": "E1 uses the Peartree\u2013Derby centreline and chainage axis. E2\u2013E4 are OpenStreetMap centreline geometry from Derby throat (Chesterfield, Nottingham/Long Eaton, Burton-on-Trent directions). Fusion and defect placements in this demo remain on E1."
+}

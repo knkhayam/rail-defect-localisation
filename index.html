@@ -43,6 +43,46 @@
     body.view-map #map-view { display: flex; }
     body.view-table #table-view { display: block; overflow: auto; padding: 24px; }
     body.view-fusion #fusion-view { display: block; overflow: auto; padding: 24px; }
+    body.view-graph #graph-view { display: block; overflow: auto; padding: 24px; }
+    body.view-twin #twin-view { display: block; overflow: auto; padding: 24px; }
+    body.view-signal #signal-view { display: block; overflow: auto; padding: 24px; }
+    body.view-vision #vision-view { display: block; overflow: auto; padding: 24px; }
+    .chart-wrap {
+      max-width: 960px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+    .vision-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .vision-card {
+      width: 220px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+    .vision-card img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .vision-card p { margin: 8px 0 0; font-size: 13px; color: #4b5563; }
+    .workflow { margin: 0 0 22px 18px; font-size: 14px; line-height: 1.5; color: #374151; }
+    .summary {
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .summary strong { display: block; margin-bottom: 8px; font-size: 16px; }
+    .prio { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+    .prio-high { background: #fee2e2; color: #b91c1c; }
+    .prio-medium { background: #ffedd5; color: #c2410c; }
+    .prio-low { background: #ecfccb; color: #4d7c0f; }
+    .prio-none { background: #f3f4f6; color: #6b7280; }
     #map-view { min-width: 0; }
     #panel {
       width: 340px;
@@ -123,6 +163,10 @@
       <button type="button" id="show-map" class="view active">Map</button>
       <button type="button" id="show-table" class="view">Defect table</button>
       <button type="button" id="show-fusion" class="view">Fusion</button>
+      <button type="button" id="show-graph" class="view">Graph</button>
+      <button type="button" id="show-twin" class="view">Twin</button>
+      <button type="button" id="show-signal" class="view">Signal</button>
+      <button type="button" id="show-vision" class="view">Vision</button>
     </nav>
   </header>
   <div id="workspace">
@@ -169,8 +213,83 @@
         <tbody id="fusion-body"></tbody>
       </table>
     </div>
+    <div id="graph-view" class="screen">
+      <p id="graph-description"></p>
+      <p id="graph-rule" class="rules"></p>
+      <h2>Network edges</h2>
+      <table style="margin-bottom: 24px;">
+        <thead>
+          <tr>
+            <th>Edge</th>
+            <th>Route</th>
+            <th>Chainage on axis</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="graph-edges"></tbody>
+      </table>
+      <h2>Placements</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Record</th>
+            <th>Source</th>
+            <th>Chainage (m)</th>
+            <th>Edge</th>
+            <th>Local on edge (m)</th>
+          </tr>
+        </thead>
+        <tbody id="graph-placements"></tbody>
+      </table>
+    </div>
+    <div id="twin-view" class="screen">
+      <p id="twin-description"></p>
+      <p id="twin-rules" class="rules"></p>
+      <div id="twin-summary" class="summary"></div>
+      <h2>Observation decisions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Record</th>
+            <th>Chainage (m)</th>
+            <th>Signal</th>
+            <th>Priority</th>
+            <th>Recommended action</th>
+          </tr>
+        </thead>
+        <tbody id="twin-body"></tbody>
+      </table>
+    </div>
+    <div id="signal-view" class="screen">
+      <p id="signal-description"></p>
+      <p id="signal-rules" class="rules"></p>
+      <div id="signal-summary" class="summary"></div>
+      <div class="chart-wrap">
+        <canvas id="signal-chart" height="140"></canvas>
+      </div>
+    </div>
+    <div id="vision-view" class="screen">
+      <p id="vision-description"></p>
+      <p id="vision-rules" class="rules"></p>
+      <ol id="vision-workflow" class="workflow"></ol>
+      <div id="vision-grid" class="vision-grid"></div>
+      <h2>Stand-in predictions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Frame</th>
+            <th>Chainage (m)</th>
+            <th>Label</th>
+            <th>Confidence</th>
+            <th>Near signal peak</th>
+          </tr>
+        </thead>
+        <tbody id="vision-body"></tbody>
+      </table>
+    </div>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
   <script>
     const map = L.map("map").setView([52.903, -1.468], 13);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -181,18 +300,23 @@
     const buttons = {
       map: document.getElementById("show-map"),
       table: document.getElementById("show-table"),
-      fusion: document.getElementById("show-fusion")
+      fusion: document.getElementById("show-fusion"),
+      graph: document.getElementById("show-graph"),
+      twin: document.getElementById("show-twin"),
+      signal: document.getElementById("show-signal"),
+      vision: document.getElementById("show-vision")
     };
+
+    let signalChart = null;
 
     function showView(name) {
       document.body.className = `view-${name}`;
       Object.entries(buttons).forEach(([key, button]) => button.classList.toggle("active", key === name));
       if (name === "map") map.invalidateSize();
+      if (name === "signal" && signalChart) signalChart.resize();
     }
 
-    buttons.map.addEventListener("click", () => showView("map"));
-    buttons.table.addEventListener("click", () => showView("table"));
-    buttons.fusion.addEventListener("click", () => showView("fusion"));
+    Object.entries(buttons).forEach(([name, button]) => button.addEventListener("click", () => showView(name)));
 
     const styles = {
       "Peartree to Derby, one rail": { color: "#6b7280", weight: 4 },
@@ -200,11 +324,17 @@
       "snap correction": { color: "#ea580c", weight: 2, dashArray: "4 6" },
       "true point on the rail": { color: "#16a34a", radius: 7 },
       "gps point": { color: "#2563eb", radius: 7 },
-      "snapped point": { color: "#ea580c", radius: 7 }
+      "snapped point": { color: "#ea580c", radius: 7 },
+      "graph edge": { color: "#7c3aed", weight: 5 },
+      "graph node": { color: "#4338ca", radius: 8 }
     };
 
     function metres(value) {
       return Number(value).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function priorityClass(priority) {
+      return `prio prio-${priority || "none"}`;
     }
 
     function loadingRow(cols, name) {
@@ -218,9 +348,15 @@
 
     Promise.all([
       fetch("data/snap-result.geojson").then((r) => r.json()),
-      fetch("data/fuse-result.json").then((r) => r.json())
+      fetch("data/fuse-result.json").then((r) => r.json()),
+      fetch("data/graph-result.json").then((r) => r.json()),
+      fetch("data/graph-overlay.geojson").then((r) => r.json()),
+      fetch("data/twin-result.json").then((r) => r.json()),
+      fetch("data/signal-trace.json").then((r) => r.json()),
+      fetch("data/signal-result.json").then((r) => r.json()),
+      fetch("data/vision-result.json").then((r) => r.json())
     ])
-      .then(([snap, fuse]) => {
+      .then(([snap, fuse, graph, overlay, twin, trace, signal, vision]) => {
         const drawn = [];
         L.geoJSON(snap, {
           style: (feature) => styles[feature.properties.name],
@@ -233,22 +369,57 @@
           onEachFeature: (feature, featureLayer) => drawn.push({ feature, featureLayer })
         }).addTo(map);
 
+        L.geoJSON(overlay, {
+          style: (feature) => {
+            const base = styles[feature.properties.name] || {};
+            if (feature.properties.stroke) {
+              return { ...base, color: feature.properties.stroke, weight: feature.properties["stroke-width"] || 5 };
+            }
+            return base;
+          },
+          pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+            ...styles[feature.properties.name],
+            fillOpacity: 1,
+            weight: 2,
+            color: "#fff"
+          })
+        }).addTo(map);
+
         const route = drawn.find((item) => item.feature.properties.name === "Peartree to Derby, one rail");
         const defects = drawn.filter((item) => item.feature.properties.name === "planted defect");
         const report = snap.report;
 
         document.getElementById("description").textContent =
-          "Stage 1: GPS is snapped to the Peartree–Derby centreline. Select a loaded defect to focus the map. Stages 2–6 extend this same corridor.";
+          "GPS snap and defects on E1 (grey). Coloured lines from Derby throat are OSM centreline edges toward Chesterfield, Nottingham, and Burton. Select Defect 1 to zoom.";
         document.getElementById("table-description").textContent =
           "Stage 1 defect records. Further rows load in these columns.";
         document.getElementById("fusion-description").textContent =
           "Stage 2: each track image is joined to the nearest GPS fix and sensor sample on one clock, then written as chainage from Peartree.";
         document.getElementById("fusion-rules").textContent =
           `Rules: time match within ${fuse.rules.time_match_s} s; chainage hint may differ by up to ${fuse.rules.chainage_disagree_m} m; ${fuse.rules.missing_image_time}`;
+        document.getElementById("graph-description").textContent =
+          "Stage 3: chainage on the Peartree–Derby axis is assigned to a network edge. Fused rows and the GPS snap sit on E1; defect 1 is a span on that same edge.";
+        document.getElementById("graph-rule").textContent = graph.rule;
+        document.getElementById("twin-description").textContent =
+          "Stage 4: given chainage on E1, fusion, and sensor level inside the planted defect span, the twin applies simple rules and recommends an action.";
+        document.getElementById("twin-rules").textContent =
+          `${twin.note} High signal ≥ ${twin.rules.signal_high}, medium ≥ ${twin.rules.signal_medium}. ${twin.rules.logic}`;
 
         const list = document.getElementById("defects");
         const tableBody = document.getElementById("table-body");
         const fusionBody = document.getElementById("fusion-body");
+        const graphEdges = document.getElementById("graph-edges");
+        const graphPlacements = document.getElementById("graph-placements");
+        const twinBody = document.getElementById("twin-body");
+        const twinSummary = document.getElementById("twin-summary");
+        const s = twin.summary;
+        twinSummary.innerHTML = `
+          <strong>Defect ${s.defect} on ${s.edge_id} (${s.edge_label})</strong>
+          <span class="${priorityClass(s.priority)}">${s.priority}</span>
+          <p>Span ${metres(s.span_m[0])} m to ${metres(s.span_m[1])} m from Peartree.</p>
+          <p>${s.action}</p>
+          <p>Peak sensor: ${s.peak_signal_value ?? "—"} (${s.peak_signal_record ?? "—"}). GPS snap inside defect: ${s.gps_inside_defect ? "yes" : "no"}.</p>
+        `;
 
         defects.forEach((defect, index) => {
           const from = defect.feature.properties.chainage_from_m;
@@ -322,12 +493,154 @@
           fusionBody.appendChild(loadingRow(6, `run-${extra + 1}`));
         }
 
+        graph.edges.forEach((edge) => {
+          const junction = (graph.junction_edges || []).find((item) => item.file === edge.geometry_file);
+          const chainage =
+            edge.id === "E1"
+              ? `0 – ${metres(graph.main_edge_length_m)}`
+              : junction
+                ? `${metres(junction.length_m)} along edge`
+                : "—";
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${edge.id}</td>
+            <td>${edge.label}</td>
+            <td>${chainage}</td>
+            <td>${edge.status === "modelled" ? "OpenStreetMap centreline" : edge.status}</td>
+          `;
+          graphEdges.appendChild(row);
+        });
+
+        graph.placements.forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.record}</td>
+            <td>${row.source}</td>
+            <td>${metres(row.chainage_m)}</td>
+            <td>${row.edge_id} — ${row.edge_label}</td>
+            <td>${metres(row.local_chainage_m)}</td>
+          `;
+          graphPlacements.appendChild(tr);
+        });
+        const defectRow = document.createElement("tr");
+        const d = graph.defect_on_edge;
+        defectRow.innerHTML = `
+          <td>Defect ${d.defect}</td>
+          <td>planted</td>
+          <td>${metres(d.from_m)} – ${metres(d.to_m)}</td>
+          <td>${d.edge_id} — ${d.edge_label}</td>
+          <td>span on edge</td>
+        `;
+        graphPlacements.appendChild(defectRow);
+
+        twin.observations.forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.record}</td>
+            <td>${metres(row.chainage_m)}</td>
+            <td>${row.signal_value == null ? "—" : row.signal_value}</td>
+            <td><span class="${priorityClass(row.priority)}">${row.priority}</span></td>
+            <td>${row.action}</td>
+          `;
+          twinBody.appendChild(tr);
+        });
+        twinBody.appendChild(loadingRow(5, "Defect 2"));
+        twinBody.appendChild(loadingRow(5, "Defect 3"));
+
+        document.getElementById("signal-description").textContent =
+          "Stage 5: a synthetic ultrasonic-style trace along chainage; the detector picks the largest peak above threshold inside the planted defect span.";
+        document.getElementById("signal-rules").textContent =
+          `${trace.note} ${signal.note} Threshold ${signal.rules.threshold}; search ${signal.rules.search_span_m[0]}–${signal.rules.search_span_m[1]} m.`;
+        const pk = signal.peak;
+        document.getElementById("signal-summary").innerHTML = `
+          <strong>Detected peak</strong>
+          <p>Chainage <strong>${metres(pk.chainage_m)} m</strong>, amplitude <strong>${pk.amplitude}</strong> on ${pk.channel}.</p>
+          <p>Inside defect span: ${pk.inside_defect ? "yes" : "no"}. Error vs planted peak at ${metres(signal.rules.true_peak_chainage_m)} m: <strong>${metres(pk.chainage_error_m)} m</strong>.</p>
+        `;
+
+        const samples = trace.samples;
+        const peakIndex = samples.findIndex((sample) => sample.chainage_m === pk.chainage_m);
+        const ctx = document.getElementById("signal-chart").getContext("2d");
+        if (signalChart) signalChart.destroy();
+        signalChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: samples.map((sample) => sample.chainage_m),
+            datasets: [
+              {
+                label: `${trace.channel} amplitude`,
+                data: samples.map((sample) => sample.amplitude),
+                borderColor: "#2563eb",
+                backgroundColor: "rgba(37, 99, 235, 0.08)",
+                fill: true,
+                pointRadius: 0,
+                borderWidth: 2,
+                tension: 0.25
+              },
+              {
+                label: "Detected peak",
+                data: samples.map((sample, index) => (index === peakIndex ? sample.amplitude : null)),
+                borderColor: "#dc2626",
+                backgroundColor: "#dc2626",
+                pointRadius: 6,
+                pointHoverRadius: 7,
+                showLine: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+              x: {
+                title: { display: true, text: "Chainage from Peartree (m)" },
+                ticks: { maxTicksLimit: 12 }
+              },
+              y: {
+                min: 0,
+                max: 1,
+                title: { display: true, text: "Amplitude" }
+              }
+            }
+          }
+        });
+
+        document.getElementById("vision-description").textContent =
+          `Stage 6: ${vision.manifest.base_model}. Placeholder crops are labelled for a defect vs normal demo.`;
+        document.getElementById("vision-rules").textContent = vision.note;
+        const workflow = document.getElementById("vision-workflow");
+        workflow.innerHTML = vision.workflow.map((step) => `<li>${step}</li>`).join("");
+        const grid = document.getElementById("vision-grid");
+        vision.manifest.samples.forEach((sample) => {
+          const card = document.createElement("div");
+          card.className = "vision-card";
+          card.innerHTML = `
+            <img src="data/${sample.file}" alt="${sample.frame_id} placeholder crop">
+            <p><strong>${sample.frame_id}</strong> — ${sample.label.replace("_", " ")}</p>
+            <p>${metres(sample.chainage_m)} m from Peartree</p>
+          `;
+          grid.appendChild(card);
+        });
+        const visionBody = document.getElementById("vision-body");
+        vision.predictions.forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.frame_id}</td>
+            <td>${metres(row.chainage_m)}</td>
+            <td>${row.label.replace("_", " ")}</td>
+            <td>${row.confidence}</td>
+            <td class="${row.aligned_with_signal_peak ? "ok" : ""}">${row.aligned_with_signal_peak ? "Yes" : "No"}</td>
+          `;
+          visionBody.appendChild(tr);
+        });
+        visionBody.appendChild(loadingRow(5, "frame-next-run"));
+
         map.invalidateSize();
         map.fitBounds(route.featureLayer.getBounds(), { padding: [28, 28] });
       })
       .catch(() => {
         document.getElementById("description").textContent =
-          "Run python scripts/snap.py and python scripts/fuse.py, then serve this folder.";
+          "Run python scripts/snap.py through vision.py, then serve this folder.";
       });
   </script>
 </body>

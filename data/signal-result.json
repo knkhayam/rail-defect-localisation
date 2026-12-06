@@ -1,0 +1,25 @@
+{
+  "note": "Peak picked by max amplitude above threshold inside the planted defect span.",
+  "rules": {
+    "threshold": 0.55,
+    "search_span_m": [
+      1625.3,
+      2054.8
+    ],
+    "true_peak_chainage_m": 1840.0
+  },
+  "peak": {
+    "chainage_m": 1837.3,
+    "amplitude": 1.0,
+    "channel": "US-A",
+    "inside_defect": true,
+    "chainage_error_m": -2.7
+  },
+  "defect": {
+    "defect": 1,
+    "edge_id": "E1",
+    "edge_label": "Peartree to Derby throat",
+    "from_m": 1625.3,
+    "to_m": 2054.8
+  }
+}

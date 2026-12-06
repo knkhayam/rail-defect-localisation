@@ -1,0 +1,1283 @@
+{
+  "run_id": "peartree-derby-demo-001",
+  "note": "Synthetic A-scan style amplitudes along chainage for demonstration only.",
+  "channel": "US-A",
+  "step_m": 2.0,
+  "samples": [
+    {
+      "chainage_m": 1585.3,
+      "amplitude": 0.159,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1587.3,
+      "amplitude": 0.138,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1589.3,
+      "amplitude": 0.198,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1591.3,
+      "amplitude": 0.129,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1593.3,
+      "amplitude": 0.184,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1595.3,
+      "amplitude": 0.164,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1597.3,
+      "amplitude": 0.127,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1599.3,
+      "amplitude": 0.181,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1601.3,
+      "amplitude": 0.124,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1603.3,
+      "amplitude": 0.172,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1605.3,
+      "amplitude": 0.128,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1607.3,
+      "amplitude": 0.131,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1609.3,
+      "amplitude": 0.171,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1611.3,
+      "amplitude": 0.219,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1613.3,
+      "amplitude": 0.135,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1615.3,
+      "amplitude": 0.147,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1617.3,
+      "amplitude": 0.195,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1619.3,
+      "amplitude": 0.234,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1621.3,
+      "amplitude": 0.189,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1623.3,
+      "amplitude": 0.168,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1625.3,
+      "amplitude": 0.237,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1627.3,
+      "amplitude": 0.126,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1629.3,
+      "amplitude": 0.223,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1631.3,
+      "amplitude": 0.155,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1633.3,
+      "amplitude": 0.137,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1635.3,
+      "amplitude": 0.134,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1637.3,
+      "amplitude": 0.157,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1639.3,
+      "amplitude": 0.218,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1641.3,
+      "amplitude": 0.142,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1643.3,
+      "amplitude": 0.19,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1645.3,
+      "amplitude": 0.197,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1647.3,
+      "amplitude": 0.165,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1649.3,
+      "amplitude": 0.186,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1651.3,
+      "amplitude": 0.128,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1653.3,
+      "amplitude": 0.127,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1655.3,
+      "amplitude": 0.145,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1657.3,
+      "amplitude": 0.202,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1659.3,
+      "amplitude": 0.171,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1661.3,
+      "amplitude": 0.158,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1663.3,
+      "amplitude": 0.19,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1665.3,
+      "amplitude": 0.174,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1667.3,
+      "amplitude": 0.156,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1669.3,
+      "amplitude": 0.215,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1671.3,
+      "amplitude": 0.204,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1673.3,
+      "amplitude": 0.149,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1675.3,
+      "amplitude": 0.189,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1677.3,
+      "amplitude": 0.183,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1679.3,
+      "amplitude": 0.225,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1681.3,
+      "amplitude": 0.208,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1683.3,
+      "amplitude": 0.155,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1685.3,
+      "amplitude": 0.238,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1687.3,
+      "amplitude": 0.134,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1689.3,
+      "amplitude": 0.17,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1691.3,
+      "amplitude": 0.211,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1693.3,
+      "amplitude": 0.138,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1695.3,
+      "amplitude": 0.179,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1697.3,
+      "amplitude": 0.125,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1699.3,
+      "amplitude": 0.2,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1701.3,
+      "amplitude": 0.212,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1703.3,
+      "amplitude": 0.189,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1705.3,
+      "amplitude": 0.225,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1707.3,
+      "amplitude": 0.158,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1709.3,
+      "amplitude": 0.203,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1711.3,
+      "amplitude": 0.191,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1713.3,
+      "amplitude": 0.19,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1715.3,
+      "amplitude": 0.175,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1717.3,
+      "amplitude": 0.221,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1719.3,
+      "amplitude": 0.233,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1721.3,
+      "amplitude": 0.177,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1723.3,
+      "amplitude": 0.2,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1725.3,
+      "amplitude": 0.127,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1727.3,
+      "amplitude": 0.204,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1729.3,
+      "amplitude": 0.198,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1731.3,
+      "amplitude": 0.239,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1733.3,
+      "amplitude": 0.219,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1735.3,
+      "amplitude": 0.154,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1737.3,
+      "amplitude": 0.166,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1739.3,
+      "amplitude": 0.2,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1741.3,
+      "amplitude": 0.123,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1743.3,
+      "amplitude": 0.175,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1745.3,
+      "amplitude": 0.14,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1747.3,
+      "amplitude": 0.134,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1749.3,
+      "amplitude": 0.127,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1751.3,
+      "amplitude": 0.212,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1753.3,
+      "amplitude": 0.136,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1755.3,
+      "amplitude": 0.15,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1757.3,
+      "amplitude": 0.167,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1759.3,
+      "amplitude": 0.225,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1761.3,
+      "amplitude": 0.13,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1763.3,
+      "amplitude": 0.174,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1765.3,
+      "amplitude": 0.186,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1767.3,
+      "amplitude": 0.226,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1769.3,
+      "amplitude": 0.218,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1771.3,
+      "amplitude": 0.224,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1773.3,
+      "amplitude": 0.153,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1775.3,
+      "amplitude": 0.17,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1777.3,
+      "amplitude": 0.163,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1779.3,
+      "amplitude": 0.226,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1781.3,
+      "amplitude": 0.235,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1783.3,
+      "amplitude": 0.138,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1785.3,
+      "amplitude": 0.141,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1787.3,
+      "amplitude": 0.148,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1789.3,
+      "amplitude": 0.148,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1791.3,
+      "amplitude": 0.179,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1793.3,
+      "amplitude": 0.192,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1795.3,
+      "amplitude": 0.153,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1797.3,
+      "amplitude": 0.123,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1799.3,
+      "amplitude": 0.175,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1801.3,
+      "amplitude": 0.172,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1803.3,
+      "amplitude": 0.2,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1805.3,
+      "amplitude": 0.254,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1807.3,
+      "amplitude": 0.233,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1809.3,
+      "amplitude": 0.227,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1811.3,
+      "amplitude": 0.26,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1813.3,
+      "amplitude": 0.295,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1815.3,
+      "amplitude": 0.257,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1817.3,
+      "amplitude": 0.405,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1819.3,
+      "amplitude": 0.447,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1821.3,
+      "amplitude": 0.525,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1823.3,
+      "amplitude": 0.593,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1825.3,
+      "amplitude": 0.628,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1827.3,
+      "amplitude": 0.717,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1829.3,
+      "amplitude": 0.77,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1831.3,
+      "amplitude": 0.918,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1833.3,
+      "amplitude": 0.924,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1835.3,
+      "amplitude": 0.985,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1837.3,
+      "amplitude": 1.0,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1839.3,
+      "amplitude": 1.0,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1841.3,
+      "amplitude": 1.0,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1843.3,
+      "amplitude": 1.0,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1845.3,
+      "amplitude": 0.961,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1847.3,
+      "amplitude": 0.914,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1849.3,
+      "amplitude": 0.83,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1851.3,
+      "amplitude": 0.775,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1853.3,
+      "amplitude": 0.645,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1855.3,
+      "amplitude": 0.66,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1857.3,
+      "amplitude": 0.547,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1859.3,
+      "amplitude": 0.417,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1861.3,
+      "amplitude": 0.366,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1863.3,
+      "amplitude": 0.324,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1865.3,
+      "amplitude": 0.282,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1867.3,
+      "amplitude": 0.219,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1869.3,
+      "amplitude": 0.281,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1871.3,
+      "amplitude": 0.279,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1873.3,
+      "amplitude": 0.202,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1875.3,
+      "amplitude": 0.195,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1877.3,
+      "amplitude": 0.141,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1879.3,
+      "amplitude": 0.139,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1881.3,
+      "amplitude": 0.165,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1883.3,
+      "amplitude": 0.154,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1885.3,
+      "amplitude": 0.221,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1887.3,
+      "amplitude": 0.14,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1889.3,
+      "amplitude": 0.123,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1891.3,
+      "amplitude": 0.234,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1893.3,
+      "amplitude": 0.183,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1895.3,
+      "amplitude": 0.138,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1897.3,
+      "amplitude": 0.185,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1899.3,
+      "amplitude": 0.123,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1901.3,
+      "amplitude": 0.183,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1903.3,
+      "amplitude": 0.237,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1905.3,
+      "amplitude": 0.224,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1907.3,
+      "amplitude": 0.204,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1909.3,
+      "amplitude": 0.151,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1911.3,
+      "amplitude": 0.164,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1913.3,
+      "amplitude": 0.14,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1915.3,
+      "amplitude": 0.213,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1917.3,
+      "amplitude": 0.184,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1919.3,
+      "amplitude": 0.213,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1921.3,
+      "amplitude": 0.16,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1923.3,
+      "amplitude": 0.147,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1925.3,
+      "amplitude": 0.217,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1927.3,
+      "amplitude": 0.238,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1929.3,
+      "amplitude": 0.222,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1931.3,
+      "amplitude": 0.217,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1933.3,
+      "amplitude": 0.218,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1935.3,
+      "amplitude": 0.209,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1937.3,
+      "amplitude": 0.147,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1939.3,
+      "amplitude": 0.182,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1941.3,
+      "amplitude": 0.163,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1943.3,
+      "amplitude": 0.123,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1945.3,
+      "amplitude": 0.123,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1947.3,
+      "amplitude": 0.154,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1949.3,
+      "amplitude": 0.151,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1951.3,
+      "amplitude": 0.203,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1953.3,
+      "amplitude": 0.235,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1955.3,
+      "amplitude": 0.174,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1957.3,
+      "amplitude": 0.232,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1959.3,
+      "amplitude": 0.239,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1961.3,
+      "amplitude": 0.235,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1963.3,
+      "amplitude": 0.164,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1965.3,
+      "amplitude": 0.146,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1967.3,
+      "amplitude": 0.147,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1969.3,
+      "amplitude": 0.144,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1971.3,
+      "amplitude": 0.145,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1973.3,
+      "amplitude": 0.195,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1975.3,
+      "amplitude": 0.228,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1977.3,
+      "amplitude": 0.221,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1979.3,
+      "amplitude": 0.178,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1981.3,
+      "amplitude": 0.198,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1983.3,
+      "amplitude": 0.216,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1985.3,
+      "amplitude": 0.13,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1987.3,
+      "amplitude": 0.199,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1989.3,
+      "amplitude": 0.229,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1991.3,
+      "amplitude": 0.214,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1993.3,
+      "amplitude": 0.21,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1995.3,
+      "amplitude": 0.177,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1997.3,
+      "amplitude": 0.141,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 1999.3,
+      "amplitude": 0.215,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2001.3,
+      "amplitude": 0.16,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2003.3,
+      "amplitude": 0.216,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2005.3,
+      "amplitude": 0.237,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2007.3,
+      "amplitude": 0.168,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2009.3,
+      "amplitude": 0.168,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2011.3,
+      "amplitude": 0.234,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2013.3,
+      "amplitude": 0.207,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2015.3,
+      "amplitude": 0.14,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2017.3,
+      "amplitude": 0.135,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2019.3,
+      "amplitude": 0.138,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2021.3,
+      "amplitude": 0.229,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2023.3,
+      "amplitude": 0.217,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2025.3,
+      "amplitude": 0.138,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2027.3,
+      "amplitude": 0.219,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2029.3,
+      "amplitude": 0.238,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2031.3,
+      "amplitude": 0.199,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2033.3,
+      "amplitude": 0.162,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2035.3,
+      "amplitude": 0.186,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2037.3,
+      "amplitude": 0.136,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2039.3,
+      "amplitude": 0.122,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2041.3,
+      "amplitude": 0.237,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2043.3,
+      "amplitude": 0.198,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2045.3,
+      "amplitude": 0.183,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2047.3,
+      "amplitude": 0.232,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2049.3,
+      "amplitude": 0.172,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2051.3,
+      "amplitude": 0.225,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2053.3,
+      "amplitude": 0.219,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2055.3,
+      "amplitude": 0.145,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2057.3,
+      "amplitude": 0.15,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2059.3,
+      "amplitude": 0.155,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2061.3,
+      "amplitude": 0.149,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2063.3,
+      "amplitude": 0.19,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2065.3,
+      "amplitude": 0.151,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2067.3,
+      "amplitude": 0.17,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2069.3,
+      "amplitude": 0.136,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2071.3,
+      "amplitude": 0.229,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2073.3,
+      "amplitude": 0.162,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2075.3,
+      "amplitude": 0.175,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2077.3,
+      "amplitude": 0.19,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2079.3,
+      "amplitude": 0.229,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2081.3,
+      "amplitude": 0.17,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2083.3,
+      "amplitude": 0.23,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2085.3,
+      "amplitude": 0.18,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2087.3,
+      "amplitude": 0.184,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2089.3,
+      "amplitude": 0.183,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2091.3,
+      "amplitude": 0.122,
+      "channel": "US-A"
+    },
+    {
+      "chainage_m": 2093.3,
+      "amplitude": 0.173,
+      "channel": "US-A"
+    }
+  ]
+}

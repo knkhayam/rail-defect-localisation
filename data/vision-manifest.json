@@ -1,0 +1,28 @@
+{
+  "base_model": "YOLOv8n (pretrained, not retrained in this repository)",
+  "task": "Rail surface defect vs normal (demo labels on placeholder crops)",
+  "samples": [
+    {
+      "frame_id": "frame-1838",
+      "file": "vision/frame-1838.svg",
+      "chainage_m": 1838.5,
+      "inside_defect": true,
+      "label": "normal"
+    },
+    {
+      "frame_id": "frame-1840",
+      "file": "vision/frame-1840.svg",
+      "chainage_m": 1840.2,
+      "inside_defect": true,
+      "label": "surface_defect"
+    },
+    {
+      "frame_id": "frame-1843",
+      "file": "vision/frame-1843.svg",
+      "chainage_m": 1843.1,
+      "inside_defect": true,
+      "label": "normal"
+    }
+  ],
+  "train_val_note": "A real fine-tune would split labelled crops; this demo uses three linked fusion frames only."
+}

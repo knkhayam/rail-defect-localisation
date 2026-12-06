@@ -1,0 +1,48 @@
+{
+  "network": "derby-corridor-demo",
+  "chainage_axis": {
+    "id": "peartree_derby",
+    "zero": "Peartree end of edge E1",
+    "description": "Metres along E1 (Peartree–Derby throat). Other edges use their own geometry and local chainage when modelled."
+  },
+  "nodes": [
+    { "id": "peartree", "label": "Peartree" },
+    { "id": "derby-throat", "label": "Derby station throat" }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "label": "Peartree to Derby throat",
+      "from": "peartree",
+      "to": "derby-throat",
+      "chainage_from_m": 0,
+      "chainage_to_m": null,
+      "geometry": "centreline",
+      "status": "modelled"
+    },
+    {
+      "id": "E2",
+      "label": "Derby to Chesterfield",
+      "from": "derby-throat",
+      "to": "chesterfield",
+      "geometry_file": "edge-e2-chesterfield.geojson",
+      "status": "modelled"
+    },
+    {
+      "id": "E3",
+      "label": "Derby to Nottingham (via Long Eaton)",
+      "from": "derby-throat",
+      "to": "nottingham",
+      "geometry_file": "edge-e3-nottingham.geojson",
+      "status": "modelled"
+    },
+    {
+      "id": "E4",
+      "label": "Derby to Burton-on-Trent",
+      "from": "derby-throat",
+      "to": "burton",
+      "geometry_file": "edge-e4-burton.geojson",
+      "status": "modelled"
+    }
+  ]
+}
